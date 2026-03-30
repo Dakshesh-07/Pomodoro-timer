@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestial Focus | Focus Mode</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+    <div class="galaxy-bg" id="starfield"></div>
+
+    <!-- Header -->
+    <header class="w-full flex justify-between items-center px-8 py-6 z-10">
+        <div class="font-celestial text-xl font-bold tracking-celestial text-cyan-400 uppercase">
+            Celestial Focus
+        </div>
+        <div class="flex items-center gap-6">
+            <span class="text-[10px] tracking-[0.2em] uppercase opacity-60">Phase: Deep Work</span>
+            <button class="opacity-60 hover:opacity-100 transition-opacity">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col items-center justify-center w-full max-w-4xl px-4 text-center">
+        <div class="mb-16">
+            <h2 class="font-celestial text-lg md:text-xl tracking-[0.3em] uppercase opacity-80">
+                "The stars don't shine without darkness."
+            </h2>
+        </div>
+
+        <!-- Timer Card -->
+        <div class="glass rounded-[40px] p-12 md:p-20 w-full max-w-md relative group">
+            <div class="absolute -inset-1 bg-cyan-500/10 rounded-[40px] blur-2xl opacity-0 group-hover:opacity-100 transition duration-1000"></div>
+            
+            <div class="relative">
+                <div id="timer" class="font-celestial text-8xl md:text-9xl font-light tracking-tighter text-cyan-400 glow-cyan mb-4">
+                    25:00
+                </div>
+                <div class="text-[10px] tracking-[0.4em] uppercase opacity-40 mb-12">Focusing Pulse</div>
+
+                <div class="flex items-center justify-center gap-8">
+                    <button id="reset-btn" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    </button>
+                    
+                    <button id="start-btn" class="w-20 h-20 rounded-full bg-cyan-400 text-black flex items-center justify-center glow-btn">
+                        <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <svg id="pause-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    </button>
+
+                    <button id="skip-btn" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ambient Toggles -->
+        <div class="mt-16 flex gap-4">
+            <button id="btn-rain" class="glass px-6 py-3 rounded-2xl flex items-center gap-3 opacity-60 hover:opacity-100 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+                <span class="text-sm font-light">Rain</span>
+                <div class="w-1.5 h-1.5 rounded-full bg-white/20"></div>
+            </button>
+            <button id="btn-noise" class="glass px-6 py-3 rounded-2xl flex items-center gap-3 border-cyan-400/30">
+                <svg class="text-cyan-400" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+                <span class="text-sm font-light text-cyan-400">White Noise</span>
+                <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#00e5ff]"></div>
+            </button>
+        </div>
+
+        <!-- Navigation to Cool Down -->
+        <div class="mt-24 mb-12">
+            <a href="solar.html" class="group flex flex-col items-center gap-4 no-underline">
+                <span class="text-[10px] tracking-[0.4em] uppercase opacity-40 group-hover:opacity-100 transition-opacity">Return to Orbit</span>
+                <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-cyan-400/50 transition-colors">
+                    <svg class="animate-bounce opacity-40 group-hover:opacity-100" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 13 5 5 5-5"/><path d="m7 6 5 5 5-5"/></svg>
+                </div>
+                <span class="font-celestial text-xl tracking-[0.3em] uppercase opacity-60 group-hover:text-cyan-400 group-hover:opacity-100 transition-all">Cool Down</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer HUD -->
+    <footer class="w-full max-w-xl px-8 pb-8">
+        <div class="glass rounded-full px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div>
+                <span class="text-[10px] tracking-[0.2em] uppercase opacity-60">Signal Stable</span>
+            </div>
+            <div class="h-4 w-px bg-white/10"></div>
+            <div class="flex items-center gap-3">
+                <svg class="text-violet-400" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="text-[10px] tracking-[0.2em] uppercase opacity-60">Next Event: Orbit Sync</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

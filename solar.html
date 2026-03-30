@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestial Focus | Cool Down</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="solar.css">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen flex flex-col items-center overflow-hidden">
+    <div class="galaxy-bg" id="starfield"></div>
+
+    <!-- Top Navigation & Break Timer -->
+    <header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20">
+        <a href="index.html" class="glass px-6 py-2 rounded-full flex items-center gap-2 text-xs tracking-widest uppercase opacity-60 hover:opacity-100 transition-all no-underline border-cyan-400/20 hover:border-cyan-400/50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            Back to Focus
+        </a>
+        <div id="break-timer-container" class="glass px-6 py-2 rounded-full flex items-center gap-3 border-violet-500/20">
+            <span class="text-[10px] tracking-[0.2em] uppercase opacity-40">Break Time</span>
+            <span id="break-timer" class="font-celestial text-sm text-cyan-400 glow-cyan">05:00</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <!-- Background Atmosphere -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/5 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-violet-500/10 blur-[150px] rounded-full"></div>
+        </div>
+
+        <!-- Centered Solar System -->
+        <div class="solar-system-container relative flex items-center justify-center w-full h-full z-10">
+            <!-- Title (Floating) -->
+            <section class="absolute top-24 text-center z-20 pointer-events-none">
+                <h1 class="font-celestial text-4xl md:text-6xl font-bold tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-b from-cyan-400 to-cyan-900 mb-2 uppercase">
+                    Cool Down
+                </h1>
+                <p class="font-body text-cyan-200/40 tracking-[0.4em] uppercase text-[10px]">
+                    Take a breath among the stars.
+                </p>
+            </section>
+
+            <!-- Solar System Visualization -->
+            <div class="solar-system relative flex items-center justify-center">
+                <!-- The Sun -->
+                <div class="sun z-20"></div>
+
+                <!-- Mercury -->
+                <div class="orbit orbit-mercury">
+                    <div class="planet-container">
+                        <div class="planet mercury" data-name="Mercury"></div>
+                    </div>
+                </div>
+
+                <!-- Venus -->
+                <div class="orbit orbit-venus">
+                    <div class="planet-container">
+                        <div class="planet venus" data-name="Venus"></div>
+                    </div>
+                </div>
+
+                <!-- Earth -->
+                <div class="orbit orbit-earth">
+                    <div class="planet-container">
+                        <div class="planet earth" data-name="Earth"></div>
+                    </div>
+                </div>
+
+                <!-- Mars -->
+                <div class="orbit orbit-mars">
+                    <div class="planet-container">
+                        <div class="planet mars" data-name="Mars"></div>
+                    </div>
+                </div>
+
+                <!-- Jupiter -->
+                <div class="orbit orbit-jupiter">
+                    <div class="planet-container">
+                        <div class="planet jupiter" data-name="Jupiter"></div>
+                    </div>
+                </div>
+
+                <!-- Saturn -->
+                <div class="orbit orbit-saturn">
+                    <div class="planet-container">
+                        <div class="planet saturn" data-name="Saturn">
+                            <div class="saturn-ring"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Uranus -->
+                <div class="orbit orbit-uranus">
+                    <div class="planet-container">
+                        <div class="planet uranus" data-name="Uranus"></div>
+                    </div>
+                </div>
+
+                <!-- Neptune -->
+                <div class="orbit orbit-neptune">
+                    <div class="planet-container">
+                        <div class="planet neptune" data-name="Neptune"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats and Action (Floating Bottom) -->
+            <div class="absolute bottom-24 z-20 flex flex-col items-center gap-6">
+                <!-- Glassmorphism Stats Card -->
+                <div class="glass px-8 py-4 rounded-2xl flex items-center gap-8 scale-90 md:scale-100">
+                    <div class="text-center">
+                        <span class="block text-[8px] tracking-[0.3em] uppercase opacity-40 mb-1">Session</span>
+                        <span class="block font-celestial text-lg text-cyan-400">45:00</span>
+                    </div>
+                    <div class="w-px h-6 bg-white/10"></div>
+                    <div class="text-center">
+                        <span class="block text-[8px] tracking-[0.3em] uppercase opacity-40 mb-1">Focus Score</span>
+                        <span class="block font-celestial text-lg text-cyan-400">98%</span>
+                    </div>
+                    <div class="w-px h-6 bg-white/10"></div>
+                    <div class="text-center">
+                        <span class="block text-[8px] tracking-[0.3em] uppercase opacity-40 mb-1">Status</span>
+                        <span class="block font-celestial text-lg text-cyan-400">Stable</span>
+                    </div>
+                </div>
+
+                <!-- Back to Focus Button -->
+                <a href="index.html" class="group relative px-10 py-3 rounded-full bg-cyan-400 text-black font-celestial font-bold tracking-[0.2em] uppercase text-[10px] transition-all duration-300 hover:scale-105 active:scale-95 glow-btn no-underline flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Back to Focus
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Branding -->
+    <footer class="pb-12 opacity-30">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-px bg-white/20"></div>
+            <span class="font-celestial text-[9px] tracking-[0.5em] uppercase">Celestial Focus System v2.04</span>
+            <div class="w-12 h-px bg-white/20"></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

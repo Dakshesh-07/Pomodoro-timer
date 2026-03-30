@@ -1,0 +1,146 @@
+.solar-system {
+  transform: perspective(1000px) rotateX(15deg);
+}
+
+.sun {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, #c3f5ff, #00e5ff, #6e06d0);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.6), 0 0 80px rgba(0, 229, 255, 0.2);
+  position: relative;
+}
+
+.sun::after {
+  content: '';
+  position: absolute;
+  inset: -15px;
+  background: rgba(0, 229, 255, 0.1);
+  border-radius: 50%;
+  filter: blur(15px);
+  animation: pulse 4s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* Orbit Base */
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Planet Container for Rotation */
+.planet-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rotate linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.planet:hover {
+  transform: translate(-50%, -50%) scale(1.5);
+  box-shadow: 0 0 20px currentColor;
+}
+
+/* Tooltip on Hover */
+.planet::after {
+  content: attr(data-name);
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.planet:hover::after {
+  opacity: 1;
+}
+
+/* Specific Orbits and Planets */
+
+/* Mercury */
+.orbit-mercury { width: 12vmin; height: 12vmin; }
+.orbit-mercury .planet-container { animation-duration: 4.8s; }
+.mercury { width: 0.5vmin; height: 0.5vmin; background: #849396; color: #849396; }
+
+/* Venus */
+.orbit-venus { width: 18vmin; height: 18vmin; }
+.orbit-venus .planet-container { animation-duration: 12.2s; }
+.venus { width: 1vmin; height: 1vmin; background: #eddcff; color: #eddcff; }
+
+/* Earth */
+.orbit-earth { width: 25vmin; height: 25vmin; }
+.orbit-earth .planet-container { animation-duration: 20s; }
+.earth { width: 1.2vmin; height: 1.2vmin; background: #00e5ff; color: #00e5ff; box-shadow: 0 0 1vmin rgba(0, 229, 255, 0.4); }
+
+/* Mars */
+.orbit-mars { width: 32vmin; height: 32vmin; }
+.orbit-mars .planet-container { animation-duration: 37.6s; }
+.mars { width: 0.8vmin; height: 0.8vmin; background: #ffb4ab; color: #ffb4ab; }
+
+/* Jupiter */
+.orbit-jupiter { width: 45vmin; height: 45vmin; }
+.orbit-jupiter .planet-container { animation-duration: 120s; }
+.jupiter { 
+  width: 3vmin; height: 3vmin; 
+  background: linear-gradient(to bottom, #cfcee8, #57576d, #cfcee8); 
+  color: #cfcee8;
+}
+
+/* Saturn */
+.orbit-saturn { width: 60vmin; height: 60vmin; }
+.orbit-saturn .planet-container { animation-duration: 295s; }
+.saturn { 
+  width: 2.5vmin; height: 2.5vmin; 
+  background: #d8b9ff; color: #d8b9ff;
+  display: flex; align-items: center; justify-content: center;
+}
+.saturn-ring {
+  position: absolute;
+  width: 5vmin;
+  height: 1.5vmin;
+  border: 0.2vmin solid rgba(216, 185, 255, 0.4);
+  border-radius: 50%;
+  transform: rotateX(75deg);
+}
+
+/* Uranus */
+.orbit-uranus { width: 75vmin; height: 75vmin; }
+.orbit-uranus .planet-container { animation-duration: 840s; }
+.uranus { width: 1.8vmin; height: 1.8vmin; background: #c5c4de; color: #c5c4de; }
+
+/* Neptune */
+.orbit-neptune { width: 90vmin; height: 90vmin; }
+.orbit-neptune .planet-container { animation-duration: 1650s; }
+.neptune { width: 1.8vmin; height: 1.8vmin; background: #6e06d0; color: #6e06d0; }
+
+/* Mobile Scaling Adjustments - Removed in favor of vmin */
